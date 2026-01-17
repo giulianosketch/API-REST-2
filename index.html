@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad Ghibli API Clase</title>
+</head>
+<body>
+    <h1>Estudio Ghibli - Sistema de Información</h1>
+    <p>Acciones disponibles (Resultados en Consola):</p>
+    
+    <button onclick="instanciaGhibli.listarTitulosDirectores()">Títulos y Directores</button>
+    <button onclick="instanciaGhibli.listarTitulosAnios()">Títulos y Años</button>
+    <button onclick="buscarPorAnio()">Buscar por Año</button>
+    <button onclick="instanciaGhibli.listarTitulosDescripciones()">Títulos y Descripciones</button>
+    <button onclick="instanciaGhibli.listarIds()">Listar IDs</button>
+
+    <script src="script.js"></script>
+    <script>
+        // Inicialización del script según punto 2 de la instrucción 
+        const instanciaGhibli = new GhibliAPI();
+
+        // Función auxiliar para manejar el prompt de búsqueda
+        async function buscarPorAnio() {
+            const anio = prompt("Ingrese el año a buscar:"); 
+            if(anio) await instanciaGhibli.buscarPorAnio(anio);
+        }
+    </script>
+</body>
+</html>
